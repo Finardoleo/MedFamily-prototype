@@ -163,6 +163,12 @@ function StockUpdateScreen() {
   )
 }
 
+function BromoprideScreen() {
+  return (
+    <section className="phone detail-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Bromoprida</strong><span /></header><div className="medicine-hero"><span className="medicine-pill">10 mg</span></div><div className="detail-content"><h1>Bromoprida</h1><p className="detail-subtitle">10 mg · Comprimido</p><dl className="detail-list"><div><dt>Dose</dt><dd>1 comprimido · 10 mg</dd></div><div><dt>Horários</dt><dd>Conforme prescrição médica</dd></div></dl></div></section>
+  )
+}
+
 function MedicationScreen() {
   return (
     <section className="phone detail-phone">
@@ -246,6 +252,7 @@ function App() {
   if (route === '/login') return <main className="app-shell"><AuthScreen mode="login" /></main>
   if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
   if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
+  if (route === '/med/bromoprida') return <main className="app-shell"><BromoprideScreen /></main>
   if (route === '/stock') return <main className="app-shell"><StockScreen /></main>
   if (route === '/tasks') return <main className="app-shell"><TasksScreen /></main>
   if (route === '/pdf') return <main className="app-shell"><PdfScreen /></main>
