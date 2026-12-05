@@ -58,6 +58,7 @@ function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
 
 function LateDosesScreen() {
   const [selected, setSelected] = useState<string[]>([])
+  const approved = localStorage.getItem('late-dose-approved') === 'true'
   const toggle = (name: string) => setSelected((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name])
   return (
     <section className="phone late-phone">
@@ -67,7 +68,7 @@ function LateDosesScreen() {
           <label className="medicine-check" key={name}><input type="checkbox" checked={selected.includes(name)} onChange={() => toggle(name)} /><span>{name}</span></label>
         ))}
       </div>
-      <footer className="actions"><button className="primary-button" type="button" disabled={!selected.length} onClick={() => { window.location.hash = '/completion' }}>Confirmar {selected.length ? `(${selected.length})` : ''}</button></footer>
+      <footer className="actions"><button className="primary-button" type="button" disabled={!selected.length || !approved} onClick={() => { window.location.hash = '/completion' }}>{approved ? `Confirmar ${selected.length ? `(${selected.length})` : ''}` : 'Aguardando aprovação'}</button></footer>
     </section>
   )
 }
@@ -80,11 +81,18 @@ function CompletionScreen() {
   )
 }
 
+function ApprovalScreen() {
+  const [approved, setApproved] = useState(false)
+  const approve = () => { setApproved(true); localStorage.setItem('late-dose-approved','true') }
+  return (
+    <section className="phone approval-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/contact' }}>←</button><strong>Aprovação</strong><span /></header><div className="approval-content"><h1>{approved ? 'Dose autorizada' : 'Aguardando cuidador'}</h1><p>{approved ? 'Maria aprovou o registro desta dose atrasada.' : 'Solicitação enviada para Maria Silva.'}</p>{!approved && <button className="primary-button" type="button" onClick={approve}>Simular aprovação do cuidador</button>}</div></section>
+  )
+}
+
 function ContactScreen() {
   const [notice, setNotice] = useState('')
   return (
-    <section className="phone contact-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/late-doses' }}>←</button><strong>Contatar cuidador</strong><span /></header><div className="contact-content"><h1>Maria Silva</h1><p>Cuidadora cadastrada · (51) 99999-9999</p><button className="contact-option" type="button" onClick={() => setNotice('Mensagem preparada para Maria. Você será direcionado ao aplicativo de mensagens.')}>Enviar mensagem</button><button className="contact-option" type="button" onClick={() => setNotice('Ligação iniciada para (51) 99999-9999.')}>Fazer ligação</button>{notice && <p className="inline-success" role="status">✓ {notice}</p>}</div></section>
-  )
+    <section className="phone contact-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/late-doses' }}>←</button><strong>Contatar cuidador</strong><span /></header><div className="contact-content"><h1>Maria Silva</h1><p>Cuidadora cadastrada · (51) 99999-9999</p><button className="contact-option" type="button" onClick={() => setNotice('Mensagem preparada para Maria. Você será direcionado ao aplicativo de mensagens.')}>Enviar mensagem</button><button className="contact-option" type="button" onClick={() => setNotice('Ligação iniciada para (51) 99999-9999.')}>Fazer ligação</button>    {notice && <p className="inline-success" role="status">✓ {notice}</p>}<button className="primary-button approval-link" type="button" onClick={() => { window.location.hash = '/approval' }}>Solicitar aprovação da dose</button></div></section>  )
 }
 
 function HelpScreen() {
@@ -243,6 +251,7 @@ function App() {
   if (route === '/pdf') return <main className="app-shell"><PdfScreen /></main>
   if (route === '/help') return <main className="app-shell"><HelpScreen /></main>
   if (route === '/contact') return <main className="app-shell"><ContactScreen /></main>
+  if (route === '/approval') return <main className="app-shell"><ApprovalScreen /></main>
   if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
