@@ -80,6 +80,41 @@ function CompletionScreen() {
   )
 }
 
+function StockScreen() {
+  const [stocks, setStocks] = useState([
+    { name: 'Amoxicilina', doses: 12, section: 'Acabando' },
+    { name: 'Pantoprazol', doses: 8, section: 'Acabando' },
+    { name: 'Metformina', doses: 0, section: 'Acabando' },
+    { name: 'Sinvastatina', doses: 0, section: 'Acabando' },
+    { name: 'Bromoprida', doses: 32, section: 'Outros' },
+  ])
+  const update = (name: string, amount: number) => setStocks((current) => current.map((item) => item.name === name ? { ...item, doses: Math.max(0, amount), section: amount <= 10 ? 'Acabando' : 'Outros' } : item))
+  const sections = ['Acabando', 'Outros'].map((section) => ({ section, items: stocks.filter((item) => item.section === section) }))
+  return (
+    <section className="phone stock-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Estoque</strong><button type="button" onClick={() => { window.location.hash = '/stock-update' }}>Atualizar</button></header>
+      <div className="stock-content">
+        {sections.map(({ section, items }) => (
+          <section className="stock-section" key={section}><h2>{section} <span>{items.length} remédios</span></h2>
+            {items.map((item) => <article className="stock-item" key={item.name}><div><strong>{item.name}</strong><small>{item.doses} doses</small></div><button type="button" onClick={() => update(item.name, item.doses + 20)}>+20</button></article>)}
+          </section>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function StockUpdateScreen() {
+  const [amount, setAmount] = useState(20)
+  const [saved, setSaved] = useState(false)
+  return (
+    <section className="phone stock-update-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/stock' }}>←</button><strong>Atualizar estoque</strong><span /></header>
+      <div className="stock-update-content"><p>Adicionar doses</p><div className="quantity-control"><button type="button" onClick={() => setAmount((value) => Math.max(0, value - 1))}>−</button><input aria-label="Quantidade de doses" type="number" min="0" value={amount} onChange={(event) => setAmount(Math.max(0, Number(event.target.value)))} /><button type="button" onClick={() => setAmount((value) => value + 1)}>+</button></div><button className="primary-button" type="button" onClick={() => setSaved(true)}>Salvar estoque</button>{saved && <p className="inline-success" role="status">✓ Estoque atualizado para {amount} doses</p>}</div>
+    </section>
+  )
+}
+
 function MedicationScreen() {
   return (
     <section className="phone detail-phone">
@@ -163,6 +198,8 @@ function App() {
   if (route === '/login') return <main className="app-shell"><AuthScreen mode="login" /></main>
   if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
   if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
+  if (route === '/stock') return <main className="app-shell"><StockScreen /></main>
+  if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
   if (route === '/catalog') return <Catalog screens={screens} />
