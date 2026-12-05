@@ -56,6 +56,24 @@ function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
   )
 }
 
+function MedicationScreen() {
+  return (
+    <section className="phone detail-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Amoxicilina</strong><button type="button" onClick={() => { window.location.hash = '/schedule' }}>Horários</button></header>
+      <div className="medicine-hero"><span className="medicine-pill">500 mg</span></div>
+      <div className="detail-content">
+        <h1>Amoxicilina</h1>
+        <p className="detail-subtitle">500 mg · Comprimido</p>
+        <dl className="detail-list">
+          <div><dt>Dose</dt><dd>1 comprimido · 500 mg</dd></div>
+          <div><dt>Horários</dt><dd>08:00 · 13:30 · 20:00</dd></div>
+          <div><dt>Instrução</dt><dd>Tomar conforme orientação médica.</dd></div>
+        </dl>
+      </div>
+    </section>
+  )
+}
+
 function SelectionScreen() {
   const openProfile = () => { window.location.hash = '/screen/cuidador-83-100' }
   return (
@@ -120,6 +138,7 @@ function App() {
 
   if (route === '/login') return <main className="app-shell"><AuthScreen mode="login" /></main>
   if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
+  if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
   if (route === '/catalog') return <Catalog screens={screens} />
   if (route.startsWith('/screen/')) {
     const slug = route.replace('/screen/', '')

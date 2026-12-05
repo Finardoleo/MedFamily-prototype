@@ -353,6 +353,22 @@
   .catalog-header h1 { display: none; }
 }
 
+@media (max-width: 460px) {
+.detail-phone { width: 402px; max-width: 100%; }
+}
+.detail-header { height: 64px; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; border-bottom: 1px solid #e5eae3; text-align: center; }
+.detail-header button { border: 0; background: transparent; color: #233d36; font-weight: 600; }
+.detail-header button:first-child { font-size: 22px; }
+.detail-header strong { font-size: 17px; }
+.medicine-hero { height: 220px; display: grid; place-items: center; background: linear-gradient(135deg,#edf5ef,#dceae2); }
+.medicine-pill { width: 120px; height: 48px; display: grid; place-items: center; border-radius: 24px; background: #fff; color: #233d36; font-weight: 700; box-shadow: 0 10px 24px rgba(35,61,54,.12); }
+.detail-content { padding: 24px; }
+.detail-content h1 { margin: 0; font-size: 28px; }
+.detail-subtitle { margin: 6px 0 20px; color: #718079; }
+.detail-list { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.detail-list div { padding: 14px 16px; border: 1px solid #e5eae3; border-radius: 14px; background: #fff; }
+.detail-list dt { color: #718079; font-size: 12px; }
+.detail-list dd { margin: 4px 0 0; color: #233d36; font-weight: 600; }
 .title-row { display: flex; align-items: flex-start; justify-content: space-between; }
 .account-button { height: 32px; border: 0; border-radius: 16px; background: #e8f0e8; color: #2f6955; padding: 0 12px; font-size: 13px; font-weight: 600; }
 .auth-phone { padding: 0 24px; }
