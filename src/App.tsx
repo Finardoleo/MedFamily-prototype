@@ -62,7 +62,7 @@ function LateDosesScreen() {
   return (
     <section className="phone late-phone">
       <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Doses atrasadas</strong><span /></header>
-      <div className="late-content"><h1>Qual remédio você tomou?</h1><p>Selecione todas as doses que já foram tomadas.</p>
+      <div className="late-content"><h1>Qual remédio você tomou?</h1><p>Selecione todas as doses que já foram tomadas.</p><button className="contact-link" type="button" onClick={() => { window.location.hash = '/contact' }}>Verificar com cuidador</button>
         {['Amoxicilina · 500 mg','Pantoprazol · 40 mg','Bromoprida · 10 mg'].map((name) => (
           <label className="medicine-check" key={name}><input type="checkbox" checked={selected.includes(name)} onChange={() => toggle(name)} /><span>{name}</span></label>
         ))}
@@ -77,6 +77,13 @@ function CompletionScreen() {
     <section className="phone completion-phone">
       <div className="auth-success"><span className="auth-mark">✓</span><h1>Doses registradas</h1><p>Os horários foram atualizados no cronograma.</p><button className="primary-button" type="button" onClick={() => { window.location.hash = '/' }}>Voltar ao início</button></div>
     </section>
+  )
+}
+
+function ContactScreen() {
+  const [notice, setNotice] = useState('')
+  return (
+    <section className="phone contact-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/late-doses' }}>←</button><strong>Contatar cuidador</strong><span /></header><div className="contact-content"><h1>Maria Silva</h1><p>Cuidadora cadastrada · (51) 99999-9999</p><button className="contact-option" type="button" onClick={() => setNotice('Mensagem preparada para Maria. Você será direcionado ao aplicativo de mensagens.')}>Enviar mensagem</button><button className="contact-option" type="button" onClick={() => setNotice('Ligação iniciada para (51) 99999-9999.')}>Fazer ligação</button>{notice && <p className="inline-success" role="status">✓ {notice}</p>}</div></section>
   )
 }
 
@@ -235,6 +242,7 @@ function App() {
   if (route === '/tasks') return <main className="app-shell"><TasksScreen /></main>
   if (route === '/pdf') return <main className="app-shell"><PdfScreen /></main>
   if (route === '/help') return <main className="app-shell"><HelpScreen /></main>
+  if (route === '/contact') return <main className="app-shell"><ContactScreen /></main>
   if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
