@@ -397,6 +397,12 @@
 .late-phone .actions { margin-top: 0; }
 .primary-button:disabled { opacity: .45; cursor: not-allowed; }
 .completion-phone { display: grid; place-items: center; }
+.header-actions { display: flex; gap: 6px; }
+.help-content { height: 846px; padding: 24px; }
+.help-content h1 { margin: 0 0 20px; font-size: 28px; }
+.help-content details { border: 1px solid #e5eae3; border-radius: 14px; background: #fff; margin-bottom: 10px; padding: 14px 16px; }
+.help-content summary { font-weight: 600; cursor: pointer; }
+.help-content details p { margin: 10px 0 0; color: #718079; line-height: 1.5; }
 .title-row { display: flex; align-items: flex-start; justify-content: space-between; }
 .account-button { height: 32px; border: 0; border-radius: 16px; background: #e8f0e8; color: #2f6955; padding: 0 12px; font-size: 13px; font-weight: 600; }
 .auth-phone { padding: 0 24px; }

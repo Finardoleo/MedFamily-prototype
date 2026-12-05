@@ -80,6 +80,17 @@ function CompletionScreen() {
   )
 }
 
+function HelpScreen() {
+  const sections = [
+    ['Como registrar uma dose','Abra o remédio ou a lista de atrasados, selecione o que foi tomado e confirme.'],
+    ['Como atualizar o estoque','Use Atualizar estoque e informe a quantidade disponível.'],
+    ['Como adicionar um cuidador','Abra Cuidadores e use Convidar cuidador.'],
+  ]
+  return (
+    <section className="phone help-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Ajuda</strong><span /></header><div className="help-content"><h1>Como usar o MedFamily</h1>{sections.map(([title,text]) => <details key={title}><summary>{title}</summary><p>{text}</p></details>)}</div></section>
+  )
+}
+
 function PdfScreen() {
   const [generated, setGenerated] = useState(false)
   return (
@@ -164,7 +175,7 @@ function SelectionScreen() {
         <div className="device-status" aria-label="Status do dispositivo"><Signal size={18} strokeWidth={2.4} /><Wifi size={18} strokeWidth={2.4} /><BatteryFull size={25} strokeWidth={2.1} /></div>
       </header>
       <div className="content">
-        <header className="page-header"><div className="title-row"><h1>De quem você vai cuidar?</h1><button className="account-button" type="button" onClick={() => { window.location.hash = '/login' }}>Entrar</button></div><p>Escolha um perfil para acompanhar</p></header>
+        <header className="page-header"><div className="title-row"><h1>De quem você vai cuidar?</h1><div className="header-actions"><button className="account-button" type="button" onClick={() => { window.location.hash = '/help' }}>Ajuda</button><button className="account-button" type="button" onClick={() => { window.location.hash = '/login' }}>Entrar</button></div></div><p>Escolha um perfil para acompanhar</p></header>
         <div className="profiles">
           {caregivers.map((caregiver) => (
             <button className="profile-card" type="button" key={caregiver.name} onClick={() => openProfile(caregiver.name)}>
@@ -223,6 +234,7 @@ function App() {
   if (route === '/stock') return <main className="app-shell"><StockScreen /></main>
   if (route === '/tasks') return <main className="app-shell"><TasksScreen /></main>
   if (route === '/pdf') return <main className="app-shell"><PdfScreen /></main>
+  if (route === '/help') return <main className="app-shell"><HelpScreen /></main>
   if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
