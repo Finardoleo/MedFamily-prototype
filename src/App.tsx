@@ -56,6 +56,30 @@ function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
   )
 }
 
+function LateDosesScreen() {
+  const [selected, setSelected] = useState<string[]>([])
+  const toggle = (name: string) => setSelected((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name])
+  return (
+    <section className="phone late-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Doses atrasadas</strong><span /></header>
+      <div className="late-content"><h1>Qual remédio você tomou?</h1><p>Selecione todas as doses que já foram tomadas.</p>
+        {['Amoxicilina · 500 mg','Pantoprazol · 40 mg','Bromoprida · 10 mg'].map((name) => (
+          <label className="medicine-check" key={name}><input type="checkbox" checked={selected.includes(name)} onChange={() => toggle(name)} /><span>{name}</span></label>
+        ))}
+      </div>
+      <footer className="actions"><button className="primary-button" type="button" disabled={!selected.length} onClick={() => { window.location.hash = '/completion' }}>Confirmar {selected.length ? `(${selected.length})` : ''}</button></footer>
+    </section>
+  )
+}
+
+function CompletionScreen() {
+  return (
+    <section className="phone completion-phone">
+      <div className="auth-success"><span className="auth-mark">✓</span><h1>Doses registradas</h1><p>Os horários foram atualizados no cronograma.</p><button className="primary-button" type="button" onClick={() => { window.location.hash = '/' }}>Voltar ao início</button></div>
+    </section>
+  )
+}
+
 function MedicationScreen() {
   return (
     <section className="phone detail-phone">
@@ -75,7 +99,7 @@ function MedicationScreen() {
 }
 
 function SelectionScreen() {
-  const openProfile = () => { window.location.hash = '/screen/cuidador-83-100' }
+  const openProfile = (name: string) => { window.location.hash = name === 'Pai' ? '/late-doses' : '/screen/cuidador-83-100' }
   return (
     <section className="phone" aria-label="MedFamily - Escolher idoso">
       <header className="status-bar">
@@ -86,7 +110,7 @@ function SelectionScreen() {
         <header className="page-header"><div className="title-row"><h1>De quem você vai cuidar?</h1><button className="account-button" type="button" onClick={() => { window.location.hash = '/login' }}>Entrar</button></div><p>Escolha um perfil para acompanhar</p></header>
         <div className="profiles">
           {caregivers.map((caregiver) => (
-            <button className="profile-card" type="button" key={caregiver.name} onClick={openProfile}>
+            <button className="profile-card" type="button" key={caregiver.name} onClick={() => openProfile(caregiver.name)}>
               <span className="avatar" aria-hidden="true"><UserRound size={25} strokeWidth={1.8} /></span>
               <span className="profile-info"><strong>{caregiver.name}</strong><span className="summary">{caregiver.summary}</span><span className={`status-chip ${caregiver.name === 'Pai' ? 'late' : ''}`}>{caregiver.status}</span></span>
               <ChevronRight className="chevron" size={24} strokeWidth={2} aria-hidden="true" />
@@ -139,6 +163,8 @@ function App() {
   if (route === '/login') return <main className="app-shell"><AuthScreen mode="login" /></main>
   if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
   if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
+  if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
+  if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
   if (route === '/catalog') return <Catalog screens={screens} />
   if (route.startsWith('/screen/')) {
     const slug = route.replace('/screen/', '')
