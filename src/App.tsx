@@ -80,6 +80,17 @@ function CompletionScreen() {
   )
 }
 
+function PdfScreen() {
+  const [generated, setGenerated] = useState(false)
+  return (
+    <section className="phone pdf-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Remédios</strong><span /></header>
+      <div className="pdf-content"><h1>Lista de medicamentos</h1><p>Amoxicilina · Pantoprazol · Bromoprida</p>{generated && <p className="inline-success" role="status">✓ PDF gerado e pronto para compartilhar.</p>}</div>
+      <footer className="actions"><button className="primary-button" type="button" onClick={() => setGenerated(true)}>{generated ? 'Gerar novamente' : 'Gerar PDF com a lista'}</button></footer>
+    </section>
+  )
+}
+
 function TasksScreen() {
   const [done, setDone] = useState(false)
   return (
@@ -211,6 +222,7 @@ function App() {
   if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
   if (route === '/stock') return <main className="app-shell"><StockScreen /></main>
   if (route === '/tasks') return <main className="app-shell"><TasksScreen /></main>
+  if (route === '/pdf') return <main className="app-shell"><PdfScreen /></main>
   if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>

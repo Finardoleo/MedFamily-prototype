@@ -369,6 +369,9 @@
 .detail-list div { padding: 14px 16px; border: 1px solid #e5eae3; border-radius: 14px; background: #fff; }
 .detail-list dt { color: #718079; font-size: 12px; }
 .detail-list dd { margin: 4px 0 0; color: #233d36; font-weight: 600; }
+.pdf-content { height: 766px; padding: 24px; }
+.pdf-content h1 { margin: 0; font-size: 28px; }
+.pdf-content p { color: #718079; }
 .tasks-content { height: 766px; padding: 24px; }
 .task-card { display: flex; justify-content: space-between; align-items: center; min-height: 110px; padding: 16px; border: 1px solid #e5eae3; border-radius: 16px; background: #fff; }
 .task-card p { margin: 6px 0 0; color: #718079; }
