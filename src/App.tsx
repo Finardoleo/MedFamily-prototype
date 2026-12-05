@@ -80,6 +80,17 @@ function CompletionScreen() {
   )
 }
 
+function TasksScreen() {
+  const [done, setDone] = useState(false)
+  return (
+    <section className="phone tasks-phone">
+      <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Tarefas</strong><span /></header>
+      <div className="tasks-content"><article className="task-card"><div><strong>Comprar remédios</strong><p>{done ? 'Concluída · agora' : 'Em progresso · Você'}</p></div><span className="task-badge">{done ? 'Concluída' : '2 pendentes'}</span></article>{done && <p className="inline-success" role="status">✓ Tarefa concluída e visível para todos os cuidadores.</p>}</div>
+      <footer className="actions"><button className="primary-button" type="button" onClick={() => setDone(true)}>{done ? 'Tarefa concluída' : 'Marcar como pronta'}</button></footer>
+    </section>
+  )
+}
+
 function StockScreen() {
   const [stocks, setStocks] = useState([
     { name: 'Amoxicilina', doses: 12, section: 'Acabando' },
@@ -199,6 +210,7 @@ function App() {
   if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
   if (route === '/med/amoxicilina') return <main className="app-shell"><MedicationScreen /></main>
   if (route === '/stock') return <main className="app-shell"><StockScreen /></main>
+  if (route === '/tasks') return <main className="app-shell"><TasksScreen /></main>
   if (route === '/stock-update') return <main className="app-shell"><StockUpdateScreen /></main>
   if (route === '/late-doses') return <main className="app-shell"><LateDosesScreen /></main>
   if (route === '/completion') return <main className="app-shell"><CompletionScreen /></main>
