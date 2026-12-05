@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { BatteryFull, ChevronLeft, ChevronRight, Signal, UserRound, Wifi } from 'lucide-react'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
@@ -12,6 +13,49 @@ const caregivers = [
 
 type Screen = { id: string; page: string; name: string; src: string; width: number; height: number }
 
+function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
+  const [submitted, setSubmitted] = useState(false)
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    setSubmitted(true)
+  }
+
+  if (submitted) {
+    return (
+      <section className="phone auth-phone">
+        <div className="auth-success">
+          <span className="auth-mark">✓</span>
+          <h1>{mode === 'login' ? 'Acesso confirmado' : 'Conta criada'}</h1>
+          <p>{mode === 'login' ? 'Bem-vindo ao MedFamily.' : 'Seu perfil e dados foram registrados.'}</p>
+          <button className="primary-button" type="button" onClick={() => { window.location.hash = '/' }}>Continuar</button>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="phone auth-phone">
+      <header className="auth-header">
+        <button type="button" onClick={() => { window.location.hash = '/' }}>←</button>
+        <strong>{mode === 'login' ? 'Entrar' : 'Criar conta'}</strong>
+        <span />
+      </header>
+      <form className="auth-form" onSubmit={submit}>
+        <h1>{mode === 'login' ? 'Bem-vindo de volta' : 'Comece a cuidar'}</h1>
+        <p>{mode === 'login' ? 'Acesse seus perfis e medicamentos.' : 'Informe seus dados para criar uma conta.'}</p>
+        {mode === 'register' && <label>Seu nome<input required type="text" placeholder="Nome completo" /></label>}
+        <label>E-mail<input required type="email" placeholder="nome@email.com" /></label>
+        <label>Senha<input required type="password" minLength={6} placeholder="Mínimo 6 caracteres" /></label>
+        {mode === 'register' && <label>Telefone do cuidador<input type="tel" placeholder="(51) 99999-9999" /></label>}
+        <button className="primary-button" type="submit">{mode === 'login' ? 'Entrar' : 'Criar conta'}</button>
+      </form>
+      <button className="auth-switch" type="button" onClick={() => { window.location.hash = mode === 'login' ? '/register' : '/login' }}>
+        {mode === 'login' ? 'Ainda não tem conta? Criar conta' : 'Já tem conta? Entrar'}
+      </button>
+    </section>
+  )
+}
+
 function SelectionScreen() {
   const openProfile = () => { window.location.hash = '/screen/cuidador-83-100' }
   return (
@@ -21,7 +65,7 @@ function SelectionScreen() {
         <div className="device-status" aria-label="Status do dispositivo"><Signal size={18} strokeWidth={2.4} /><Wifi size={18} strokeWidth={2.4} /><BatteryFull size={25} strokeWidth={2.1} /></div>
       </header>
       <div className="content">
-        <header className="page-header"><h1>De quem você vai cuidar?</h1><p>Escolha um perfil para acompanhar</p></header>
+        <header className="page-header"><div className="title-row"><h1>De quem você vai cuidar?</h1><button className="account-button" type="button" onClick={() => { window.location.hash = '/login' }}>Entrar</button></div><p>Escolha um perfil para acompanhar</p></header>
         <div className="profiles">
           {caregivers.map((caregiver) => (
             <button className="profile-card" type="button" key={caregiver.name} onClick={openProfile}>
@@ -74,6 +118,8 @@ function App() {
     return () => window.removeEventListener('hashchange', updateRoute)
   }, [])
 
+  if (route === '/login') return <main className="app-shell"><AuthScreen mode="login" /></main>
+  if (route === '/register') return <main className="app-shell"><AuthScreen mode="register" /></main>
   if (route === '/catalog') return <Catalog screens={screens} />
   if (route.startsWith('/screen/')) {
     const slug = route.replace('/screen/', '')
