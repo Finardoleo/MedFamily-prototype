@@ -227,3 +227,128 @@
     width: calc(100vw - 48px);
   }
 }
+
+.prototype-view {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 24px;
+  background: #e8ece7;
+}
+
+.rendered-phone {
+  width: 402px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border-radius: 36px;
+  background: #f8f9f5;
+  box-shadow: 0 20px 60px rgba(35, 61, 54, 0.12);
+}
+
+.rendered-phone img {
+  display: block;
+  width: 402px;
+  height: auto;
+}
+
+.back-button,
+.catalog-button {
+  position: fixed;
+  z-index: 10;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dbe3dc;
+  border-radius: 12px;
+  background: rgba(255,255,255,.94);
+  color: #233d36;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(35,61,54,.08);
+}
+
+.back-button { left: 24px; top: 24px; padding: 0 14px 0 10px; }
+.catalog-button { right: 24px; bottom: 24px; padding: 0 16px; }
+
+.catalog {
+  min-height: 100vh;
+  padding: 24px;
+  background: #eef2ed;
+}
+
+.catalog-header {
+  max-width: 1180px;
+  height: 64px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  align-items: center;
+}
+
+.catalog-header button {
+  justify-self: start;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #233d36;
+  font-weight: 600;
+}
+
+.catalog-header h1 { margin: 0; text-align: center; font-size: 24px; }
+.catalog-header span { justify-self: end; color: #718079; }
+
+.catalog-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 220px);
+  justify-content: center;
+  gap: 20px;
+}
+
+.catalog-card {
+  height: 420px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid #dfe6df;
+  border-radius: 18px;
+  background: #fff;
+  color: #233d36;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(35,61,54,.06);
+}
+
+.catalog-card img {
+  width: 220px;
+  height: 340px;
+  object-fit: contain;
+  object-position: top;
+  background: #f8f9f5;
+}
+
+.catalog-card span {
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.catalog-card small { color: #718079; }
+.catalog-card strong { font-size: 14px; }
+
+@media (max-width: 460px) {
+  .rendered-phone,
+  .rendered-phone img { width: 100%; }
+  .prototype-view { padding: 0; }
+  .back-button { left: 12px; top: 12px; }
+  .catalog-button { right: 12px; bottom: 12px; }
+  .catalog-header { grid-template-columns: 1fr 1fr; }
+  .catalog-header h1 { display: none; }
+}

@@ -1,0 +1,356 @@
+{
+  "screens": [
+    {
+      "id": "18:123",
+      "page": "Idoso",
+      "name": "1. Alarme",
+      "src": "/screens/idoso-18-123.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "3:2",
+      "page": "Idoso",
+      "name": "1.1 Tomar · Amoxicilina",
+      "src": "/screens/idoso-3-2.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "120:315",
+      "page": "Idoso",
+      "name": "2.6 Ver remédio",
+      "src": "/screens/idoso-120-315.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "38:554",
+      "page": "Idoso",
+      "name": "2.2 Tomar · Pantoprazol",
+      "src": "/screens/idoso-38-554.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "3:915",
+      "page": "Idoso",
+      "name": "1.4 Tomar · Bromoprida",
+      "src": "/screens/idoso-3-915.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "2:665",
+      "page": "Idoso",
+      "name": "2. Hoje · doses atrasadas",
+      "src": "/screens/idoso-2-665.png",
+      "width": 402,
+      "height": 1220
+    },
+    {
+      "id": "38:616",
+      "page": "Idoso",
+      "name": "2.5 Hoje · depois da dose atrasada",
+      "src": "/screens/idoso-38-616.png",
+      "width": 402,
+      "height": 1220
+    },
+    {
+      "id": "40:734",
+      "page": "Idoso",
+      "name": "3. Hoje · sexta-feira, 16",
+      "src": "/screens/idoso-40-734.png",
+      "width": 402,
+      "height": 1220
+    },
+    {
+      "id": "38:585",
+      "page": "Idoso",
+      "name": "2.3 Informações · Pantoprazol",
+      "src": "/screens/idoso-38-585.png",
+      "width": 390,
+      "height": 274
+    },
+    {
+      "id": "111:371",
+      "page": "Idoso",
+      "name": "2.3 Informações · Pantoprazol",
+      "src": "/screens/idoso-111-371.png",
+      "width": 390,
+      "height": 274
+    },
+    {
+      "id": "111:386",
+      "page": "Idoso",
+      "name": "2.3 Informações · Pantoprazol",
+      "src": "/screens/idoso-111-386.png",
+      "width": 390,
+      "height": 242
+    },
+    {
+      "id": "3:998",
+      "page": "Idoso",
+      "name": "1.3 Tomado (1 de 2)",
+      "src": "/screens/idoso-3-998.png",
+      "width": 390,
+      "height": 384
+    },
+    {
+      "id": "33:175",
+      "page": "Idoso",
+      "name": "2.1 Tomar atrasados · escolher remédios",
+      "src": "/screens/idoso-33-175.png",
+      "width": 390,
+      "height": 594
+    },
+    {
+      "id": "66:50",
+      "page": "Idoso",
+      "name": "2.0 Verificar com cuidador",
+      "src": "/screens/idoso-66-50.png",
+      "width": 390,
+      "height": 593
+    },
+    {
+      "id": "66:112",
+      "page": "Idoso",
+      "name": "2.0.1 Contatar cuidador",
+      "src": "/screens/idoso-66-112.png",
+      "width": 390,
+      "height": 531
+    },
+    {
+      "id": "9:1047",
+      "page": "Idoso",
+      "name": "1.6 Tudo pronto (2 de 2)",
+      "src": "/screens/idoso-9-1047.png",
+      "width": 390,
+      "height": 384
+    },
+    {
+      "id": "38:606",
+      "page": "Idoso",
+      "name": "2.4 Tudo pronto (1 de 1)",
+      "src": "/screens/idoso-38-606.png",
+      "width": 390,
+      "height": 379
+    },
+    {
+      "id": "83:54",
+      "page": "Cuidador",
+      "name": "1. Escolher idoso",
+      "src": "/screens/cuidador-83-54.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "83:100",
+      "page": "Cuidador",
+      "name": "2. Perfil do idoso",
+      "src": "/screens/cuidador-83-100.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "83:241",
+      "page": "Cuidador",
+      "name": "2.1 Apagar Perfil",
+      "src": "/screens/cuidador-83-241.png",
+      "width": 354,
+      "height": 293
+    },
+    {
+      "id": "116:616",
+      "page": "Cuidador",
+      "name": "2.1 Apagar Perfil",
+      "src": "/screens/cuidador-116-616.png",
+      "width": 354,
+      "height": 293
+    },
+    {
+      "id": "85:202",
+      "page": "Cuidador",
+      "name": "3.1 Adicionar horário",
+      "src": "/screens/cuidador-85-202.png",
+      "width": 402,
+      "height": 989
+    },
+    {
+      "id": "93:584",
+      "page": "Cuidador",
+      "name": "3.2 Editar horário",
+      "src": "/screens/cuidador-93-584.png",
+      "width": 402,
+      "height": 997
+    },
+    {
+      "id": "85:312",
+      "page": "Cuidador",
+      "name": "4. Remédios",
+      "src": "/screens/cuidador-85-312.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "85:378",
+      "page": "Cuidador",
+      "name": "4.1 Ver remédio",
+      "src": "/screens/cuidador-85-378.png",
+      "width": 402,
+      "height": 1159
+    },
+    {
+      "id": "112:443",
+      "page": "Cuidador",
+      "name": "4.2 Adicionar remédio",
+      "src": "/screens/cuidador-112-443.png",
+      "width": 402,
+      "height": 975
+    },
+    {
+      "id": "86:140",
+      "page": "Cuidador",
+      "name": "5. Cuidadores",
+      "src": "/screens/cuidador-86-140.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "86:196",
+      "page": "Cuidador",
+      "name": "5.1 Convidar cuidador",
+      "src": "/screens/cuidador-86-196.png",
+      "width": 402,
+      "height": 906
+    },
+    {
+      "id": "86:233",
+      "page": "Cuidador",
+      "name": "6. Tarefas",
+      "src": "/screens/cuidador-86-233.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "86:309",
+      "page": "Cuidador",
+      "name": "6.1 Criar tarefa",
+      "src": "/screens/cuidador-86-309.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "117:932",
+      "page": "Cuidador",
+      "name": "Tipo",
+      "src": "/screens/cuidador-117-932.png",
+      "width": 394,
+      "height": 336
+    },
+    {
+      "id": "86:388",
+      "page": "Cuidador",
+      "name": "6.2 Escolher tarefa",
+      "src": "/screens/cuidador-86-388.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "117:874",
+      "page": "Cuidador",
+      "name": "6.4 Visualizar tarefa",
+      "src": "/screens/cuidador-117-874.png",
+      "width": 402,
+      "height": 840
+    },
+    {
+      "id": "86:436",
+      "page": "Cuidador",
+      "name": "6.3 Marcar tarefa como pronta",
+      "src": "/screens/cuidador-86-436.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "86:490",
+      "page": "Cuidador",
+      "name": "7. Estoque de remédios",
+      "src": "/screens/cuidador-86-490.png",
+      "width": 402,
+      "height": 1185
+    },
+    {
+      "id": "93:458",
+      "page": "Cuidador",
+      "name": "7. Estoque de remédios",
+      "src": "/screens/cuidador-93-458.png",
+      "width": 402,
+      "height": 1185
+    },
+    {
+      "id": "86:578",
+      "page": "Cuidador",
+      "name": "7.1 Atualizar estoque",
+      "src": "/screens/cuidador-86-578.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "93:283",
+      "page": "Cuidador",
+      "name": "7.1 Atualizar estoque tarefa 1",
+      "src": "/screens/cuidador-93-283.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "93:333",
+      "page": "Cuidador",
+      "name": "7.1 Atualizar estoque tarefa 2",
+      "src": "/screens/cuidador-93-333.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "93:263",
+      "page": "Cuidador",
+      "name": "2.1 Apagar Cuidador",
+      "src": "/screens/cuidador-93-263.png",
+      "width": 354,
+      "height": 311
+    },
+    {
+      "id": "98:273",
+      "page": "Cuidador",
+      "name": "1.1 Adicionar idoso",
+      "src": "/screens/cuidador-98-273.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "98:337",
+      "page": "Cuidador",
+      "name": "1.2 Conectar celular do idoso",
+      "src": "/screens/cuidador-98-337.png",
+      "width": 402,
+      "height": 910
+    },
+    {
+      "id": "116:708",
+      "page": "Cuidador",
+      "name": "2.1 Apagar Horário",
+      "src": "/screens/cuidador-116-708.png",
+      "width": 354,
+      "height": 293
+    },
+    {
+      "id": "116:723",
+      "page": "Cuidador",
+      "name": "3. Cronograma",
+      "src": "/screens/cuidador-116-723.png",
+      "width": 402,
+      "height": 1227
+    }
+  ]
+}
