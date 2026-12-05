@@ -1,121 +1,71 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { BatteryFull, ChevronRight, Signal, UserRound, Wifi } from 'lucide-react'
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
 import './App.css'
 
+const caregivers = [
+  {
+    name: 'Mãe',
+    summary: '2 de 4 doses tomadas hoje',
+    status: 'Em dia',
+  },
+  {
+    name: 'Pai',
+    summary: '1 dose atrasada às 18:00',
+    status: '1 atrasada',
+  },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="app-shell">
+      <section className="phone" aria-label="MedFamily - Escolher idoso">
+        <header className="status-bar">
+          <time>8:00</time>
+          <div className="device-status" aria-label="Status do dispositivo">
+            <Signal size={18} strokeWidth={2.4} />
+            <Wifi size={18} strokeWidth={2.4} />
+            <BatteryFull size={25} strokeWidth={2.1} />
+          </div>
+        </header>
 
-      <div className="ticks"></div>
+        <div className="content">
+          <header className="page-header">
+            <h1>De quem você vai cuidar?</h1>
+            <p>Escolha um perfil para acompanhar</p>
+          </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="profiles">
+            {caregivers.map((caregiver) => (
+              <button className="profile-card" type="button" key={caregiver.name}>
+                <span className="avatar" aria-hidden="true">
+                  <UserRound size={25} strokeWidth={1.8} />
+                </span>
+                <span className="profile-info">
+                  <strong>{caregiver.name}</strong>
+                  <span className="summary">{caregiver.summary}</span>
+                  <span className={`status-chip ${caregiver.name === 'Pai' ? 'late' : ''}`}>
+                    {caregiver.status}
+                  </span>
+                </span>
+                <ChevronRight className="chevron" size={24} strokeWidth={2} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        <div className="spacer" />
+
+        <footer className="actions">
+          <button className="primary-button" type="button">+ Adicionar</button>
+        </footer>
+
+        <div className="home-indicator-area" aria-hidden="true">
+          <span className="home-indicator" />
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
