@@ -122,7 +122,7 @@ function TasksScreen() {
   return (
     <section className="phone tasks-phone">
       <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Tarefas</strong><span /></header>
-      <div className="tasks-content"><article className="task-card"><div><strong>Comprar remédios</strong><p>{done ? 'Concluída · agora' : 'Em progresso · Você'}</p></div><span className="task-badge">{done ? 'Concluída' : '2 pendentes'}</span></article>{done && <p className="inline-success" role="status">✓ Tarefa concluída e visível para todos os cuidadores.</p>}</div>
+      <div className="tasks-content"><article className="task-card"><div><strong>Comprar remédios</strong><p>{done ? 'Concluída · agora' : 'Em progresso · Você'}</p></div><span className="task-badge">{done ? 'Concluída' : '2 pendentes'}</span></article><div className="purchase-list"><h2>Lista baseada no estoque</h2><p>Metformina · 0 doses</p><p>Sinvastatina · 0 doses</p></div>{done && <p className="inline-success" role="status">✓ Tarefa concluída e visível para todos os cuidadores.</p>}</div>
       <footer className="actions"><button className="primary-button" type="button" onClick={() => setDone(true)}>{done ? 'Tarefa concluída' : 'Marcar como pronta'}</button></footer>
     </section>
   )
