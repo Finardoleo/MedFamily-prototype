@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# MedFamily
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+MedFamily é um protótipo de aplicativo para apoiar idosos e seus familiares no
+acompanhamento de medicamentos e cuidados diários. A interface oferece fluxos
+para os perfis de idoso e cuidador, com cronograma de doses, cadastro de
+medicamentos, controle de estoque e tarefas da família.
 
-Currently, two official plugins are available:
+O protótipo é voltado a demonstrações e entrevistas com usuários. As alterações
+de medicamentos, doses, estoque e tarefas ficam salvas no armazenamento local
+(`localStorage`) do navegador. Não há servidor ou banco de dados; os dados não
+são sincronizados entre dispositivos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
 
-## React Compiler
+- Node.js e npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Executar localmente
 
-## Expanding the Oxlint configuration
+No terminal, a partir da pasta do projeto:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Abra o endereço apresentado pelo Vite no terminal. Normalmente é:
+
+http://localhost:5173/
+
+Para encerrar o servidor de desenvolvimento, pressione `Ctrl+C` no terminal.
+
+## Usar o protótipo
+
+Na tela inicial, escolha **Sou idoso** ou **Sou cuidador** para entrar no fluxo
+correspondente. No modo idoso é possível consultar o cronograma e registrar
+doses. No modo cuidador, é possível visualizar os medicamentos, ajustar
+horários e estoque e concluir tarefas.
+
+Para apagar os dados salvos localmente e começar novamente, limpe os dados do
+site no navegador. A aplicação também pode ser aberta em uma janela anônima
+para uma sessão limpa.
+
+## Verificações
+
+```bash
+npm run build
+npm run lint
+```
