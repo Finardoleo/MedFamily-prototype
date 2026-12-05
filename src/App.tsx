@@ -165,7 +165,7 @@ function StockUpdateScreen() {
 
 function BromoprideScreen() {
   return (
-    <section className="phone detail-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Bromoprida</strong><span /></header><div className="medicine-hero"><span className="medicine-pill">10 mg</span></div><div className="detail-content"><h1>Bromoprida</h1><p className="detail-subtitle">10 mg · Comprimido</p><dl className="detail-list"><div><dt>Dose</dt><dd>1 comprimido · 10 mg</dd></div><div><dt>Horários</dt><dd>Conforme prescrição médica</dd></div></dl></div></section>
+    <section className="phone detail-phone"><header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Bromoprida</strong><span /></header><div className="medicine-hero"><span className="medicine-pill">10 mg</span></div><div className="detail-content"><h1>Bromoprida</h1><p className="edit-note">Campos editáveis: nome, descrição, dose e caixa</p><p className="detail-subtitle">10 mg · Comprimido</p><dl className="detail-list"><div><dt>Dose</dt><dd>1 comprimido · 10 mg</dd></div><div><dt>Horários</dt><dd>Conforme prescrição médica</dd></div></dl></div></section>
   )
 }
 
@@ -175,7 +175,7 @@ function MedicationScreen() {
       <header className="detail-header"><button type="button" onClick={() => { window.location.hash = '/' }}>←</button><strong>Amoxicilina</strong><button type="button" onClick={() => { window.location.hash = '/schedule' }}>Horários</button></header>
       <div className="medicine-hero"><span className="medicine-pill">500 mg</span></div>
       <div className="detail-content">
-        <h1>Amoxicilina</h1>
+        <h1>Amoxicilina</h1><p className="edit-note">Campos editáveis: nome, descrição, dose e caixa</p>
         <p className="detail-subtitle">500 mg · Comprimido</p>
         <dl className="detail-list">
           <div><dt>Dose</dt><dd>1 comprimido · 500 mg</dd></div>
