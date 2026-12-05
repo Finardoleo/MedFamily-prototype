@@ -183,8 +183,16 @@ function CaregiverDashboard({ state }: { state: AppState }) {
   return <Phone><StatusBar title="Perfil do idoso" /><div className="caregiver-scroll"><header className="caregiver-greeting"><div><p>Olá, Maria</p><h1>Pai</h1></div><button type="button" onClick={() => navigate('/caregiver/profile')}><UserRound /></button></header><section className="status-card"><span><strong>{pending}</strong><small>doses pendentes</small></span><div><b>Hoje</b><p>{pending ? 'Há doses que precisam de atenção.' : 'Tudo em dia.'}</p></div></section><h2 className="section-title">Ações rápidas</h2><div className="quick-grid"><button type="button" onClick={() => navigate('/caregiver/schedule')}><CalendarDays /><span>Cronograma</span></button><button type="button" onClick={() => navigate('/caregiver/medicines')}><Pill /><span>Remédios</span></button><button type="button" onClick={() => navigate('/caregiver/stock')}><Package /><span>Estoque</span></button><button type="button" onClick={() => navigate('/caregiver/tasks')}><ClipboardList /><span>Tarefas</span></button></div><h2 className="section-title">Medicamentos de hoje</h2>{state.medications.map((item) => <button className="medicine-row" type="button" key={item.id} onClick={() => navigate(`/caregiver/medicine/${item.id}`)}><span className="medicine-dot"><Pill /></span><span><strong>{item.name}</strong><small>{item.times.join(' · ')}</small></span><b className={item.status}>{item.status === 'taken' ? 'Tomado' : item.status === 'late' ? 'Atrasado' : 'Pendente'}</b></button>)}</div><BottomNav active="inicio" /></Phone>
 }
 
-function ScheduleScreen({ state }: { state: AppState }) {
-  return <Phone><StatusBar title="Cronograma" back="/caregiver" /><div className="simple-content caregiver-scroll"><h1>Horários de hoje</h1>{state.medications.map((item) => <div className="schedule-row" key={item.id}><span>{item.times[0]}</span><div><strong>{item.name}</strong><small>{item.dose}</small></div><button type="button" onClick={() => navigate(`/caregiver/medicine/${item.id}`)}><Settings size={18} /></button></div>)}</div><BottomNav active="inicio" /></Phone>
+function ScheduleScreen({ state, setState }: { state: AppState; setState: (value: AppState) => void }) {
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [time, setTime] = useState('')
+  const openEditor = (id: string, currentTime: string) => { setEditingId(id); setTime(currentTime) }
+  const saveTime = () => {
+    if (!editingId || !time) return
+    setState({ ...state, medications: state.medications.map((item) => item.id === editingId ? { ...item, times: [time] } : item) })
+    setEditingId(null)
+  }
+  return <Phone><StatusBar title="Cronograma" back="/caregiver" /><div className="simple-content caregiver-scroll"><h1>Horários de hoje</h1>{state.medications.map((item) => <div className="schedule-row" key={item.id}><span>{item.times[0]}</span><div><strong>{item.name}</strong><small>{item.dose}</small></div><button type="button" onClick={() => openEditor(item.id, item.times[0])}><Settings size={18} /></button></div>)}</div>{editingId && <div className="time-editor"><label>Horário<input type="time" value={time} onChange={(event) => setTime(event.target.value)} /></label><button type="button" onClick={saveTime}>Salvar horário</button><button type="button" onClick={() => setEditingId(null)}>×</button></div>}<BottomNav active="inicio" /></Phone>
 }
 
 function MedicinesScreen({ state }: { state: AppState }) {
@@ -237,6 +245,7 @@ function App() {
 
   useEffect(() => {
     if (state.role && route === '/welcome') navigate(state.role === 'elderly' ? '/elderly' : '/caregiver')
+    if (!state.role && route !== '/welcome' && route !== '/') navigate('/welcome')
   }, [state.role, route])
 
   if (route === '/welcome' || route === '/') return <Welcome setState={(value) => { setState(value); navigate(value.role === 'elderly' ? '/elderly' : '/caregiver') }} />
@@ -249,7 +258,7 @@ function App() {
   if (route === '/elderly/confirmed') return <ConfirmedScreen />
   if (route.startsWith('/elderly/medicine/')) return <ElderlyMedicine state={state} setState={setState} id={route.split('/').pop() || ''} />
   if (route === '/caregiver') return <CaregiverDashboard state={state} />
-  if (route === '/caregiver/schedule') return <ScheduleScreen state={state} />
+  if (route === '/caregiver/schedule') return <ScheduleScreen state={state} setState={setState} />
   if (route === '/caregiver/medicines') return <MedicinesScreen state={state} />
   if (route.startsWith('/caregiver/medicine/')) return <MedicineDetail state={state} setState={setState} id={route.split('/').pop() || ''} />
   if (route === '/caregiver/stock') return <StockScreen state={state} setState={setState} />
