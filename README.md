@@ -32,13 +32,23 @@ Para encerrar o servidor de desenvolvimento, pressione `Ctrl+C` no terminal.
 ## Usar o protótipo
 
 Na tela inicial, escolha **Sou idoso** ou **Sou cuidador** para entrar no fluxo
-correspondente. No modo idoso é possível consultar o cronograma e registrar
-doses. No modo cuidador, é possível visualizar os medicamentos, ajustar
-horários e estoque e concluir tarefas.
+correspondente. As telas seguem o arquivo do Figma (páginas *Idoso* e
+*Cuidador*), e as duas visões compartilham os mesmos dados.
 
-Para apagar os dados salvos localmente e começar novamente, limpe os dados do
-site no navegador. A aplicação também pode ser aberta em uma janela anônima
-para uma sessão limpa.
+- **Idoso:** começa no alarme das 8:00. Em **Começar**, os remédios são tomados
+  um a um. Em **Hoje**, é possível ver os horários do dia, abrir cada remédio e
+  tomar doses atrasadas depois de falar com um cuidador. Toque no dia 16 para
+  ver o dia anterior.
+- **Cuidador:** escolha ou adicione um idoso. No perfil, gerencie o cronograma
+  (adicionar, editar ou apagar horários), os remédios, o estoque, as tarefas e
+  os cuidadores. Concluir uma tarefa de compra leva à atualização do estoque de
+  cada remédio comprado.
+
+O cenário do protótipo é sábado, 17 de outubro, às 20:00. O botão **Trocar
+perfil**, no canto da tela, volta à escolha entre idoso e cuidador.
+
+Para apagar os dados salvos e começar novamente, use **Restaurar dados de
+exemplo** na tela inicial ou limpe os dados do site no navegador.
 
 ## Verificações
 
